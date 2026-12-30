@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II Conjecture 202 Disproof (18-Vertex Counterexample)"
+  description: >-
+    Unconditional pure-Mathlib Lean 4 formalization of WrittenOnTheWallII.GraphConjecture202.conjecture202: refutes the claim that every nontrivial connected graph with maximum neighborhood independence number at most its vertex connectivity admits a Hamiltonian path.
+  authors:
+    - "Magicalliuning"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Magicalliuning"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C45"
+    - "05C40"
+    - "05C69"
+
+sources:
+  - title: "Written on the Wall II: Conjectures of Graffiti.pc (Conjecture 202)"
+    authors:
+      - "Ermelinda DeLaVina"
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    type: "paper"
+    location: "Conjecture 202"
+    relationship: "formalizes"
+    note: "Constructs the 18-vertex 2-connected counterexample built from four triangles and six degree-2 bridge vertices, verifies lambda_max <= 2 <= kappa via explicit neighborhood edges and 1-deletion reachability, and proves non-Hamiltonicity by a parity-cut argument across the four triangles."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture202.lean"
+    relationship: "adapts"
+    note: "Verbatim target statement WrittenOnTheWallII.GraphConjecture202.conjecture202."
+
+status:
+  scope: >-
+    Formalizes the full unconditional statement of WrittenOnTheWallII.GraphConjecture202.conjecture202 using only Mathlib and standard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "WrittenOnTheWallII.GraphConjecture202.conjecture202"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gemini-4-neon-xhigh"
+      framework: "Antigravity"
+      tool_setup: "AI-assisted Lean 4 formalization verified with Lean 4.35.0, lake comparator, NanoDa, and con-ron."
+  notes: "Self-contained 18-vertex graph disproof combining verified 2-connectivity, neighborhood independence bound <= 2, and a double-counting parity obstruction against Hamiltonian paths."
+
+review:
+  status: "author-verified"
+  notes: >-
+    Verified with formalization.yaml v0.4 schema, check-lake-manifest.sh, Lean 4.35.0
+    (-DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false), and lake comparator
+    with NanoDa and con-ron external kernels.
+
+alignment:
+  namespace: "WrittenOnTheWallII.GraphConjecture202"
+  statements:
+    - source: "FormalConjectures/WrittenOnTheWallII/GraphConjecture202.lean"
+      lean: "WrittenOnTheWallII.GraphConjecture202.conjecture202"
+      module: "Challenge"
+      status: "proved"
+      note: "Unconditional 18-vertex counterexample refuting WOWII Conjecture 202."
